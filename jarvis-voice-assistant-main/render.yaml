@@ -1,0 +1,21 @@
+services:
+  - type: web
+    name: jarvis-voice-assistant
+    runtime: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/config
+    envVars:
+      - key: NODE_VERSION
+        value: 20.18.0
+      - key: KOKORO_SERVER_TTS
+        value: "0"
+      - key: JARVIS_MODE
+        value: cloud
+      - key: OPENROUTER_MODEL
+        value: openai/gpt-4o-mini
+      - key: OPENROUTER_API_KEY
+        sync: false
+      - key: GEMINI_API_KEY
+        sync: false
